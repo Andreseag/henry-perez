@@ -43,6 +43,8 @@ export default async function Header() {
 
         <HeaderNavigation />
 
+        {/* Un <a> nativo: el salto al ancla mueve el punto de foco del teclado al formulario. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/#equipo" className="button button-yellow site-header__cta">
           Únete al equipo
         </a>
