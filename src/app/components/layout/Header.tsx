@@ -43,9 +43,9 @@ export default async function Header() {
 
         <HeaderNavigation />
 
-        <a href="/#equipo" className="button button-yellow site-header__cta">
+        <Link href="/#equipo" className="button button-yellow site-header__cta">
           Únete al equipo
-        </a>
+        </Link>
       </div>
     </header>
   )
