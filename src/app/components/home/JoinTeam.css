@@ -211,6 +211,12 @@
   accent-color: var(--color-primary);
 }
 
+.join-form__consent a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .join-form__honeypot {
   position: absolute;
   left: -10000px;

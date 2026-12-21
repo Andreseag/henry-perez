@@ -16,6 +16,7 @@ const usefulLinks = [
   { label: 'Posada Villanueva', href: '/posada-villanueva' },
   { label: 'Recursos para compartir', href: '/#recursos' },
   { label: 'Únete al equipo', href: '/#equipo' },
+  { label: 'Política de privacidad', href: '/politica-de-privacidad' },
 ]
 
 const socialPlatforms = [
