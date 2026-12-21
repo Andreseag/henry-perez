@@ -3,11 +3,27 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import {
+  type JSXConvertersFunction,
+  LinkJSXConverter,
+  RichText,
+} from '@payloadcms/richtext-lexical/react'
 
 import { getPayloadClient } from '@/lib/payload'
 import { formatDate, sectorLabels, statusLabels, typeLabels } from '@/lib/gestiones'
 import styles from '../gestion.module.css'
+
+const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
+  ...defaultConverters,
+  ...LinkJSXConverter({
+    internalDocToHref: ({ linkNode }) => {
+      const doc = linkNode.fields.doc
+      if (doc?.relationTo !== 'gestiones' || typeof doc.value !== 'object') return '#'
+
+      return `/gestion/${encodeURIComponent(String(doc.value.slug))}`
+    },
+  }),
+})
 
 type GestionDetailProps = {
   params: Promise<{ slug: string }>
@@ -96,7 +112,11 @@ export default async function GestionDetailPage({ params }: GestionDetailProps) 
             />
           )}
 
-          <RichText className={styles.richText} data={gestion.content} />
+          <RichText
+            className={styles.richText}
+            converters={richTextConverters}
+            data={gestion.content}
+          />
 
           {gestion.henryRole && (
             <div className={styles.block}>
