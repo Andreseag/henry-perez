@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { getPayloadClient } from '@/lib/payload'
 import styles from './page.module.css'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Política de privacidad | Henry Pérez',
   description: 'Política de tratamiento de datos personales del sitio de Henry Pérez.',
