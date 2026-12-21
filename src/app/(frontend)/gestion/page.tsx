@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 import type { Where } from 'payload'
 
 import { getPayloadClient } from '@/lib/payload'
@@ -13,13 +14,16 @@ export const metadata: Metadata = {
   description: 'Iniciativas, proyectos y resultados de la gestión de Henry Pérez.',
 }
 
+const PAGE_SIZE = 24
+
 type GestionPageProps = {
-  searchParams: Promise<{ sector?: string }>
+  searchParams: Promise<{ sector?: string; page?: string }>
 }
 
 export default async function GestionPage({ searchParams }: GestionPageProps) {
-  const { sector } = await searchParams
+  const { sector, page } = await searchParams
   const activeSector = sector && sector in sectorLabels ? (sector as Gestione['sector']) : null
+  const requestedPage = Math.max(1, Number.parseInt(page ?? '1', 10) || 1)
 
   const where: Where = {
     _status: { equals: 'published' },
@@ -27,14 +31,29 @@ export default async function GestionPage({ searchParams }: GestionPageProps) {
   }
 
   const payload = await getPayloadClient()
-  const { docs: gestiones } = await payload.find({
+  const {
+    docs: gestiones,
+    page: currentPage = 1,
+    totalPages,
+  } = await payload.find({
     collection: 'gestiones',
     where,
     sort: '-startDate',
-    limit: 100,
+    limit: PAGE_SIZE,
+    page: requestedPage,
     depth: 1,
     overrideAccess: false,
   })
+
+  if (currentPage > Math.max(totalPages, 1)) notFound()
+
+  const pageHref = (target: number) => {
+    const params = new URLSearchParams()
+    if (activeSector) params.set('sector', activeSector)
+    if (target > 1) params.set('page', String(target))
+    const query = params.toString()
+    return query ? `/gestion?${query}` : '/gestion'
+  }
 
   return (
     <main className={styles.page}>
@@ -116,6 +135,24 @@ export default async function GestionPage({ searchParams }: GestionPageProps) {
                 )
               })}
             </div>
+          )}
+
+          {totalPages > 1 && (
+            <nav className={styles.pagination} aria-label="Paginación">
+              {currentPage > 1 && (
+                <Link href={pageHref(currentPage - 1)} className={styles.filter}>
+                  ← Anterior
+                </Link>
+              )}
+              <span>
+                Página {currentPage} de {totalPages}
+              </span>
+              {currentPage < totalPages && (
+                <Link href={pageHref(currentPage + 1)} className={styles.filter}>
+                  Siguiente →
+                </Link>
+              )}
+            </nav>
           )}
         </div>
       </section>
