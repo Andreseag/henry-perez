@@ -102,6 +102,7 @@ export default function JoinTeam() {
       {isOpen && (
         <div
           className="join-modal"
+          data-lenis-prevent
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeModal()
           }}
@@ -274,7 +275,11 @@ export default function JoinTeam() {
                     />
                     <span>
                       Autorizo el tratamiento de mis datos personales para gestionar esta
-                      postulación. *
+                      postulación, según la{' '}
+                      <a href="/politica-de-privacidad" target="_blank" rel="noreferrer">
+                        política de privacidad
+                      </a>
+                      . *
                     </span>
                   </label>
 

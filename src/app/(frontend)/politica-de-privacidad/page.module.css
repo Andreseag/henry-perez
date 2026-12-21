@@ -1,0 +1,68 @@
+.page {
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+.container {
+  width: min(820px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.hero {
+  padding: 140px 0 56px;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.hero h1 {
+  margin-top: 12px;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+}
+
+.eyebrow {
+  color: var(--color-yellow);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.lead {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.content {
+  padding: 56px 0 96px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.content h2 {
+  margin: 40px 0 12px;
+  color: var(--color-primary);
+  font-size: 28px;
+}
+
+.content h2:first-child {
+  margin-top: 0;
+}
+
+.content p + p,
+.content ul + p {
+  margin-top: 12px;
+}
+
+.content ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.content a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
