@@ -13,6 +13,14 @@ type GestionDetailProps = {
   params: Promise<{ slug: string }>
 }
 
+const decodeSlug = (slug: string) => {
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return slug
+  }
+}
+
 const getGestion = cache(async (slug: string) => {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
@@ -31,7 +39,7 @@ const getGestion = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: GestionDetailProps): Promise<Metadata> {
   const { slug } = await params
-  const gestion = await getGestion(slug)
+  const gestion = await getGestion(decodeSlug(slug))
 
   if (!gestion) return {}
 
@@ -43,7 +51,7 @@ export async function generateMetadata({ params }: GestionDetailProps): Promise<
 
 export default async function GestionDetailPage({ params }: GestionDetailProps) {
   const { slug } = await params
-  const gestion = await getGestion(slug)
+  const gestion = await getGestion(decodeSlug(slug))
 
   if (!gestion) notFound()
 

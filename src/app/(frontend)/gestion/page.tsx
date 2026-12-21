@@ -85,7 +85,11 @@ export default async function GestionPage({ searchParams }: GestionPageProps) {
                     : null
 
                 return (
-                  <Link href={`/gestion/${gestion.slug}`} className={styles.card} key={gestion.id}>
+                  <Link
+                    href={`/gestion/${encodeURIComponent(gestion.slug)}`}
+                    className={styles.card}
+                    key={gestion.id}
+                  >
                     {image?.url && (
                       <div className={styles.cardImage}>
                         <Image
